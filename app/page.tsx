@@ -9,7 +9,7 @@ export default async function Page() {
     const view = initialView(events, seoulToday())
 
     return (
-      <main className="min-h-svh bg-background">
+      <main className="min-h-svh bg-background" suppressHydrationWarning>
         <ScheduleDashboard
           events={events}
           todayKey={view.todayKey}

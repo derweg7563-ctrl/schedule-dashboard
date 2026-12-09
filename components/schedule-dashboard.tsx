@@ -1,7 +1,7 @@
 "use client"
 
 import { ChevronLeft, ChevronRight } from "lucide-react"
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 
 import { AgendaList } from "@/components/agenda-list"
 import { DayAgenda } from "@/components/day-agenda"
@@ -55,6 +55,12 @@ export function ScheduleDashboard({
   const [status, setStatus] = useState<StatusFilter>("all")
   const [query, setQuery] = useState("")
   const [tab, setTab] = useState("calendar")
+  // 브라우저가 서버 HTML에 속성을 끼워 넣으면 hydration 경고가 난다. 첫 화면은 비우고 붙인 뒤에 그린다.
+  const [ready, setReady] = useState(false)
+
+  useEffect(() => {
+    setReady(true)
+  }, [])
 
   const filters = { department, status, query }
   const filtered = useMemo(
@@ -116,6 +122,10 @@ export function ScheduleDashboard({
   function openDayFromList(dateKey: string) {
     selectDay(dateKey)
     setTab("calendar")
+  }
+
+  if (!ready) {
+    return null
   }
 
   return (
